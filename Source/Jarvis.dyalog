@@ -6,7 +6,7 @@
 
     ∇ r←Version
       :Access public shared
-      r←'Jarvis' '1.23.1' '2026-10-03'
+      r←'Jarvis' '1.23.2' '2026-12-09'
     ∇
 
     ∇ Documentation
@@ -1252,7 +1252,7 @@
                               :Trap 0 DebugLevel 1
                                   payload←JSONin ref.Payload
                                   fn←1↓'.'@('/'∘=)payload.Endpoint
-                                  :If 404=CheckFunctionName fn
+                                  :If 0≠CheckFunctionName fn
                                       resp←'Invalid Endpoint: "',fn,'"'
                                   :Else
                                       valence←|⊃CodeLocation.⎕AT fn
@@ -1612,8 +1612,8 @@
      
       →End If CheckAuthentication ns.Req
      
-      →End If('Invalid function "',fn,'"')ns.Req.Fail CheckFunctionName fn
-      →End If('Invalid function "',fn,'"')ns.Req.Fail 404×3≠⌊|{0::0 ⋄ CodeLocation.⎕NC⊂⍵}fn  ⍝ is it a function?
+      →End If('Invalid endpoint "',fn,'"')ns.Req.Fail CheckFunctionName fn
+      →End If('Invalid endpoint "',fn,'"')ns.Req.Fail 404×3≠⌊|{0::0 ⋄ CodeLocation.⎕NC⊂⍵}fn  ⍝ is it a function?
       valence←|⊃CodeLocation.⎕AT fn
       nc←CodeLocation.⎕NC⊂fn
       →End If('"',fn,'" is not a monadic result-returning function')ns.Req.Fail 400×(1 1 0≢×valence)>(0∧.=valence)∧3.3=nc
@@ -1915,13 +1915,14 @@
       :If 1<|≡fn
           r←CheckFunctionName¨fn
       :Else
-          fn←⊆,fn
+          fn←⊆,fn   
+          →0 If r←400×∨/'#⎕'∊∊fn
           →0 If r←404×fn∊_userHookFns
           :If ~0∊⍴_includeRegex
               →0 If r←404×0∊⍴(_includeRegex ⎕S'%')fn
           :EndIf
           :If ~0∊⍴_excludeRegex
-              r←404×~0∊⍴(_excludeRegex ⎕S'%')fn
+              →0 If r←404×~0∊⍴(_excludeRegex ⎕S'%')fn
           :EndIf
       :EndIf
     ∇
@@ -2231,6 +2232,7 @@
               :If 0=⎕NC'statusText' ⋄ statusText←'' ⋄ :EndIf
               statusText←{0∊⍴⍵:⍵ ⋄ '('=⊣/⍵:⍵ ⋄ '(',⍵,')'}statusText
               statusText←deb((HttpStatus[;1]⍳status)⊃HttpStatus[;2],⊂''),' ',statusText
+              statusText←{⎕UCS 'UTF-8' ⎕UCS ⍵}statusText
               Response.(Status StatusText)←status statusText
           :EndIf
         ∇
