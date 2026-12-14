@@ -1165,7 +1165,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../security/" class="md-nav__link">
+      <a href="../security-guide/" class="md-nav__link">
         
   
   
@@ -1745,7 +1745,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#security" class="md-nav__link">
+  <a href="#security-guide" class="md-nav__link">
     <span class="md-ellipsis">
       Security
     </span>
@@ -2172,7 +2172,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#security" class="md-nav__link">
+  <a href="#security-guide" class="md-nav__link">
     <span class="md-ellipsis">
       Security
     </span>
@@ -2381,7 +2381,7 @@
 9
 </code></pre>
 <p>We can use the cURL command to call the web service.</p>
-<pre><code>curl -H 'content-type: application/json' -X POST -d [1,3,5] http://localhost:8080/addemup
+<pre><code>C:\&gt; curl -H "content-type: application/json" -X POST -d [1,3,5] http://localhost:8080/addemup
 9
 </code></pre>
 <p>To stop the service, simply type <code>j.Stop</code></p>
@@ -2535,7 +2535,7 @@ Using a relative path can be useful for making your <strong>Jarvis</strong> serv
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
-<p><code>curl -H 'content-type: application/json' -X POST -d '[1,3,5]' http://localhost:8080/sum</code></p>
+<p><code>curl -H "content-type: application/json" -X POST -d [1,3,5] http://localhost:8080/sum</code></p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Advanced Usage</p>
@@ -2597,7 +2597,7 @@ Using a relative path can be useful for making your <strong>Jarvis</strong> serv
 <p><code>Jarvis</code> will format a proper HTTP response and send it to the client.</p></section><section class="print-page" id="using-request" heading-number="2.5"><h1 id="using-request-using-request">Using the Request Object</h1><p>A <a href="#request"><code>Request</code> object</a> is created for every HTTP request that <code>Jarvis</code> receives. It contains information about the request - HTTP headers, HTTP cookies, the client's IP address, certificate information (if you're using HTTPS), etc. It also contains the <a href="#response"><code>Response</code> namespace</a> which will have the information to format <code>Jarvis</code>' response.</p>
 <p><code>Request</code> is also passed as an argument to several of the <a href="#settings-hooks">"hook" functions</a>.</p>
 <h3 id="using-request-simple-authentication-example">Simple Authentication Example</h3>
-<p>If your <code>Jarvis</code> service used <a href="#security-http-basic-authentication">HTTP Basic</a>, <code>Jarvis</code> will populate the <a href="#request-fields-userid"><code>Userid</code></a> and <a href="#request-fields-password"><code>Password</code></a> fields with the credentials supplied in the request. In this example we'll use a somewhat nonsensical validation of checking if the <code>Password</code> is the reverse of the <code>Userid</code>
+<p>If your <code>Jarvis</code> service used <a href="#security-guide-http-basic-authentication">HTTP Basic</a>, <code>Jarvis</code> will populate the <a href="#request-fields-userid"><code>Userid</code></a> and <a href="#request-fields-password"><code>Password</code></a> fields with the credentials supplied in the request. In this example we'll use a somewhat nonsensical validation of checking if the <code>Password</code> is the reverse of the <code>Userid</code>
 <div class="highlight"><pre><span></span><code>     ∇ rc←Authenticate req
 [1]   ⍝ Perform simple silly HTTP Basic authentication example
 [2]   ⍝ check that:
@@ -2840,7 +2840,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>See <a href="#security">HTTP Basic Authentication</a></td>
+<td>See <a href="#security-guide">HTTP Basic Authentication</a></td>
 </tr>
 </tbody>
 </table>
@@ -3300,7 +3300,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>See <a href="#security-authentication">Authentication</a> for more information about how to authenticate an HTTP request.</td>
+<td>See <a href="#security-guide-authentication">Authentication</a> for more information about how to authenticate an HTTP request.</td>
 </tr>
 </tbody>
 </table>
@@ -3359,7 +3359,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>See <a href="#security-validation">Validation</a> for more information.</td>
+<td>See <a href="#security-guide-validation">Validation</a> for more information.</td>
 </tr>
 </tbody>
 </table></section><section class="print-page" id="settings-conga" heading-number="3.1.7"><h1 id="settings-conga-settings-conga">Conga-Related Settings</h1><p><strong>Jarvis</strong> uses Conga for TCP/IP communications. <code>Jarvis</code>'s Conga settings are used to configure the Conga's operation. In most cases <code>Jarvis</code>' default Conga-settings are sufficient. See the <a href="https://docs.dyalog.com/latest/Conga%20User%20Guide.pdf">Conga User Guide</a> for more detailed information on specific settings. See <a href="#conga">Jarvis and Conga</a> if your application has other components that also use Conga, such as HttpCommand or isolates, or if you are using Conga that is not located in the Dyalog installation folder. </p>
@@ -3508,7 +3508,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>This setting is documented as <code>RootCertDir</code> in the <a href="https://docs.dyalog.com/latest/Conga%20User%20Guide.pdf">Conga User Guide</a>. See <a href="#security"><code>Security</code></a> for more information.</td>
+<td>This setting is documented as <code>RootCertDir</code> in the <a href="https://docs.dyalog.com/latest/Conga%20User%20Guide.pdf">Conga User Guide</a>. See <a href="#security-guide"><code>Security</code></a> for more information.</td>
 </tr>
 </tbody>
 </table>
@@ -3550,7 +3550,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>Using TLS requires configuring several settings, see <a href="#security-using-tls">Using TLS</a>.</td>
+<td>Using TLS requires configuring several settings, see <a href="#security-guide-using-tls">Using TLS</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -3571,7 +3571,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>The subject key identifier is a 40 byte hexadecimal string. For more information, see <a href="#security-using-tls">Using TLS</a>.</td>
+<td>The subject key identifier is a 40 byte hexadecimal string. For more information, see <a href="#security-guide-using-tls">Using TLS</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -3592,7 +3592,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>For more information, see <a href="#security-using-tls">Using TLS</a>.</td>
+<td>For more information, see <a href="#security-guide-using-tls">Using TLS</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -3613,7 +3613,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td><strong>Never</strong> share your private key file. For more information, see <a href="#security-using-tls">Using TLS</a>.</td>
+<td><strong>Never</strong> share your private key file. For more information, see <a href="#security-guide-using-tls">Using TLS</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -3655,7 +3655,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>For more information, see <a href="#security-using-tls">Using TLS</a>.</td>
+<td>For more information, see <a href="#security-guide-using-tls">Using TLS</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -4844,7 +4844,7 @@ If you are sending files in the response payload, you can spe</p></section></sec
 </tr>
 <tr>
 <td>Notes</td>
-<td>Set only for a <code>Basic</code> <code>Authorization</code> header. See <a href="#request-fields-userid"><code>UserID</code></a> and <a href="#security">Security</a>.</td>
+<td>Set only for a <code>Basic</code> <code>Authorization</code> header. See <a href="#request-fields-userid"><code>UserID</code></a> and <a href="#security-guide">Security</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -5430,8 +5430,8 @@ This can be useful when integrating <code>Jarvis</code> into an application that
 <li>Put the <code>Conga</code> namespace in your workspace (pointing <a href="#settings-shared-congaref"><code>Jarvis.CongaRef</code></a>  to it if necessary) and the shared libraries in a folder set <a href="#settings-shared-congapath"><code>Jarvis.CongaPath</code></a> to point to that folder.</li>
 </ul>
 <h3 id="conga-multiple-conga-using-components">Multiple Conga-using Components</h3>
-<p>Conga is used by several Dyalog utilities and packages including <a href="https://github.com/Dyalog/Jarvis">Jarvis</a>, <a href="https://github.com/Dyalog/HttpCommand">HttpCommand</a>, <a href="https://github.com/Dyalog/isolate">isolate</a>, <a href="https://github.com/Dyalog/ewc">EWC</a>, and DFS (Dyalog File Server). You might also use it in your application. When you have multiple Conga-using components in your application it is recommended to have a single instance of the <code>Conga</code> namespace which loads the Conga shared libraries once. Each component should then create their own Conga root.</p></section><section class="print-page" id="security" heading-number="4.2"><h1 id="security-security">Security</h1><p>This page covers the security-related features of <strong>Jarvis</strong>: encrypting the connection with TLS, authenticating requests, and validating them before your endpoint code runs.</p>
-<h2 id="security-using-tls">Using TLS</h2>
+<p>Conga is used by several Dyalog utilities and packages including <a href="https://github.com/Dyalog/Jarvis">Jarvis</a>, <a href="https://github.com/Dyalog/HttpCommand">HttpCommand</a>, <a href="https://github.com/Dyalog/isolate">isolate</a>, <a href="https://github.com/Dyalog/ewc">EWC</a>, and DFS (Dyalog File Server). You might also use it in your application. When you have multiple Conga-using components in your application it is recommended to have a single instance of the <code>Conga</code> namespace which loads the Conga shared libraries once. Each component should then create their own Conga root.</p></section><section class="print-page" id="security-guide" heading-number="4.2"><h1 id="security-guide-security-guide">Security</h1><p>This page covers the security-related features of <strong>Jarvis</strong>: encrypting the connection with TLS, authenticating requests, and validating them before your endpoint code runs.</p>
+<h2 id="security-guide-using-tls">Using TLS</h2>
 <p>By default <strong>Jarvis</strong> serves plain HTTP. To serve HTTPS (TLS), set <a href="#settings-conga-secure"><code>Secure</code></a> to <code>1</code> and tell <strong>Jarvis</strong> where to find the server's certificate and private key:</p>
 <ul>
 <li><strong>Certificate and key files:</strong> set <a href="#settings-conga-servercertfile"><code>ServerCertFile</code></a> to the public certificate file and <a href="#settings-conga-serverkeyfile"><code>ServerKeyFile</code></a> to the private key file.</li>
@@ -5446,7 +5446,7 @@ This can be useful when integrating <code>Jarvis</code> into an application that
 </code></pre></div>
 <p><a href="#settings-conga-sslvalidation"><code>SSLValidation</code></a> controls how <strong>Jarvis</strong> treats client certificates. The default, <code>64</code>, requests a client certificate but does not require one; when a client presents one, it is available to your code as <a href="#request-fields-peercert"><code>req.PeerCert</code></a>. See <a href="#settings-conga-priority"><code>Priority</code></a> for the cipher/protocol settings passed to Conga.</p>
 <p>TLS underpins the other features here: HTTP Basic credentials and session tokens are only as safe as the connection carrying them, so run a service that authenticates its users over HTTPS.</p>
-<h2 id="security-authentication">Authentication</h2>
+<h2 id="security-guide-authentication">Authentication</h2>
 <p>Authentication decides <em>who</em> may call your service. <strong>Jarvis</strong> runs an authentication hook for each request, before your endpoint code: set <a href="#settings-hooks-authenticatefn"><code>AuthenticateFn</code></a> to the name of a function in <a href="#settings-operational-codelocation"><code>CodeLocation</code></a>. The function is passed the <a href="#request"><code>Request</code></a> instance and returns:</p>
 <ul>
 <li><code>0</code> — the request is authenticated, or no authentication is required, so processing continues;</li>
@@ -5459,8 +5459,8 @@ This can be useful when integrating <code>Jarvis</code> into an application that
 <span class="w">  </span><span class="nv">r</span><span class="kd">←</span><span class="o">~</span><span class="p">(</span><span class="o">⊂</span><span class="nv">req</span><span class="na">.</span><span class="nv">GetHeader</span><span class="s1">&#39;x-api-key&#39;</span><span class="p">)</span><span class="o">∊</span><span class="nv">KnownKeys</span>
 <span class="bp">∇</span>
 </code></pre></div>
-<p>If no <code>AuthenticateFn</code> is defined, every request is allowed (subject to <a href="#security-validation">validation</a> and, for WebSockets, <a href="#settings-websockets-wsauthenticatefn"><code>WsAuthenticateFn</code></a>). WebSocket connections authenticate separately; see <a href="#websockets-authentication">Using WebSockets</a>.</p>
-<h2 id="security-http-basic-authentication">HTTP Basic Authentication</h2>
+<p>If no <code>AuthenticateFn</code> is defined, every request is allowed (subject to <a href="#security-guide-validation">validation</a> and, for WebSockets, <a href="#settings-websockets-wsauthenticatefn"><code>WsAuthenticateFn</code></a>). WebSocket connections authenticate separately; see <a href="#websockets-authentication">Using WebSockets</a>.</p>
+<h2 id="security-guide-http-basic-authentication">HTTP Basic Authentication</h2>
 <p><a href="https://developer.mozilla.org/docs/Web/HTTP/Authentication">HTTP Basic authentication</a> is the scheme in which the client sends a user name and password in the <code>Authorization</code> header. It is controlled by <a href="#settings-operational-httpauthentication"><code>HTTPAuthentication</code></a>, which defaults to <code>'basic'</code>; set it to <code>''</code> to disable Basic authentication.</p>
 <p><strong>Jarvis</strong> handles two parts of the scheme for you:</p>
 <ul>
@@ -5473,8 +5473,8 @@ This can be useful when integrating <code>Jarvis</code> into an application that
 <span class="w">  </span><span class="nv">r</span><span class="kd">←</span><span class="o">~</span><span class="p">(</span><span class="nv">req</span><span class="na">.</span><span class="nv">UserID</span><span class="w"> </span><span class="nv">req</span><span class="na">.</span><span class="nv">Password</span><span class="p">)</span><span class="o">≡</span><span class="s1">&#39;admin&#39;</span><span class="w"> </span><span class="s1">&#39;secret&#39;</span>
 <span class="bp">∇</span>
 </code></pre></div>
-<p>Basic authentication sends the user name and password only Base64-encoded, not encrypted, so always use it over <a href="#security-using-tls">TLS</a>.</p>
-<h2 id="security-validation">Validation</h2>
+<p>Basic authentication sends the user name and password only Base64-encoded, not encrypted, so always use it over <a href="#security-guide-using-tls">TLS</a>.</p>
+<h2 id="security-guide-validation">Validation</h2>
 <p>Validation decides <em>whether a request is acceptable</em> — its shape, headers, size, content-type and so on — independently of who sent it. Set <a href="#settings-hooks-validaterequestfn"><code>ValidateRequestFn</code></a> to the name of a function in <code>CodeLocation</code>. It is called for every request, is passed the <a href="#request"><code>Request</code></a> instance, and returns:</p>
 <ul>
 <li><code>0</code> — the request is acceptable, so processing continues;</li>
@@ -5527,8 +5527,8 @@ This can be useful when integrating <code>Jarvis</code> into an application that
 <h2 id="sessions-sessions-and-security">Sessions and security</h2>
 <p>A session id is a bearer token: whoever holds it can use the session. So:</p>
 <ul>
-<li>Serve a sessioned service over <a href="#security-using-tls">TLS</a> so ids aren't sent in the clear.</li>
-<li>Treat sessions as a convenience for state, not as authentication on their own; see <a href="#security-authentication">Authentication</a> for deciding who a client is. A common pattern is to authenticate once and record the result in <code>req.Session</code>.</li>
+<li>Serve a sessioned service over <a href="#security-guide-using-tls">TLS</a> so ids aren't sent in the clear.</li>
+<li>Treat sessions as a convenience for state, not as authentication on their own; see <a href="#security-guide-authentication">Authentication</a> for deciding who a client is. A common pattern is to authenticate once and record the result in <code>req.Session</code>.</li>
 </ul></section><section class="print-page" id="sse" heading-number="4.4"><h1 id="sse-sse">Server-Sent Events</h1><p><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Server-Sent Events</a> (SSE) let a <code>Jarvis</code> service push a stream of events to a client over one long-lived HTTP response. In the browser, the <a href="https://developer.mozilla.org/docs/Web/API/EventSource"><code>EventSource</code></a> API reads the stream, hands each event to your JavaScript, and reconnects by itself if the connection drops.</p>
 <p>SSE suits one-way, server-to-client updates such as live dashboards, progress reports, notifications and feeds. The client sends requests to your service in the usual way. Compared with WebSockets, SSE is plain HTTP: it needs no protocol upgrade, works through most proxies, and uses <code>Jarvis</code>'s existing validation, CORS, authentication and session handling.</p>
 <p>SSE works in both the <a href="#json">JSON</a> and <a href="#rest">REST</a> paradigms.</p>
@@ -6356,19 +6356,19 @@ SOFTWARE.</p></section><section class="print-page" id="release-notes" heading-nu
                 .print-site-enumerate-headings #conga h5:before { content: '4.1.' counter(counter-conga-2) '.' counter(counter-conga-3) '.' counter(counter-conga-4) '.' counter(counter-conga-5) ' ' }
                 .print-site-enumerate-headings #conga h5 {  counter-increment: counter-conga-5 }
             
-.print-site-enumerate-headings #security > h1:before { content: '4.2 ' }
+.print-site-enumerate-headings #security-guide > h1:before { content: '4.2 ' }
 
-                .print-site-enumerate-headings #security h2:before { content: '4.2.' counter(counter-security-2) ' ' }
-                .print-site-enumerate-headings #security h2 {  counter-reset: counter-security-3  counter-security-4  counter-security-5 ;  counter-increment: counter-security-2 }
+                .print-site-enumerate-headings #security-guide h2:before { content: '4.2.' counter(counter-security-guide-2) ' ' }
+                .print-site-enumerate-headings #security-guide h2 {  counter-reset: counter-security-guide-3  counter-security-guide-4  counter-security-guide-5 ;  counter-increment: counter-security-guide-2 }
             
-                .print-site-enumerate-headings #security h3:before { content: '4.2.' counter(counter-security-2) '.' counter(counter-security-3) ' ' }
-                .print-site-enumerate-headings #security h3 {  counter-reset: counter-security-4  counter-security-5 ;  counter-increment: counter-security-3 }
+                .print-site-enumerate-headings #security-guide h3:before { content: '4.2.' counter(counter-security-guide-2) '.' counter(counter-security-guide-3) ' ' }
+                .print-site-enumerate-headings #security-guide h3 {  counter-reset: counter-security-guide-4  counter-security-guide-5 ;  counter-increment: counter-security-guide-3 }
             
-                .print-site-enumerate-headings #security h4:before { content: '4.2.' counter(counter-security-2) '.' counter(counter-security-3) '.' counter(counter-security-4) ' ' }
-                .print-site-enumerate-headings #security h4 {  counter-reset: counter-security-5 ;  counter-increment: counter-security-4 }
+                .print-site-enumerate-headings #security-guide h4:before { content: '4.2.' counter(counter-security-guide-2) '.' counter(counter-security-guide-3) '.' counter(counter-security-guide-4) ' ' }
+                .print-site-enumerate-headings #security-guide h4 {  counter-reset: counter-security-guide-5 ;  counter-increment: counter-security-guide-4 }
             
-                .print-site-enumerate-headings #security h5:before { content: '4.2.' counter(counter-security-2) '.' counter(counter-security-3) '.' counter(counter-security-4) '.' counter(counter-security-5) ' ' }
-                .print-site-enumerate-headings #security h5 {  counter-increment: counter-security-5 }
+                .print-site-enumerate-headings #security-guide h5:before { content: '4.2.' counter(counter-security-guide-2) '.' counter(counter-security-guide-3) '.' counter(counter-security-guide-4) '.' counter(counter-security-guide-5) ' ' }
+                .print-site-enumerate-headings #security-guide h5 {  counter-increment: counter-security-guide-5 }
             
 .print-site-enumerate-headings #sessions > h1:before { content: '4.3 ' }
 

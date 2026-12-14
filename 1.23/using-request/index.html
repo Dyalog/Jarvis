@@ -1223,7 +1223,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../security/" class="md-nav__link">
+      <a href="../security-guide/" class="md-nav__link">
         
   
   
@@ -1530,7 +1530,7 @@
 <p>A <a href="../request/"><code>Request</code> object</a> is created for every HTTP request that <code>Jarvis</code> receives. It contains information about the request - HTTP headers, HTTP cookies, the client's IP address, certificate information (if you're using HTTPS), etc. It also contains the <a href="../response/"><code>Response</code> namespace</a> which will have the information to format <code>Jarvis</code>' response.</p>
 <p><code>Request</code> is also passed as an argument to several of the <a href="../settings-hooks/">"hook" functions</a>.</p>
 <h3 id="simple-authentication-example">Simple Authentication Example</h3>
-<p>If your <code>Jarvis</code> service used <a href="../security/#http-basic-authentication">HTTP Basic</a>, <code>Jarvis</code> will populate the <a href="../request-fields/#userid"><code>Userid</code></a> and <a href="../request-fields/#password"><code>Password</code></a> fields with the credentials supplied in the request. In this example we'll use a somewhat nonsensical validation of checking if the <code>Password</code> is the reverse of the <code>Userid</code>
+<p>If your <code>Jarvis</code> service used <a href="../security-guide/#http-basic-authentication">HTTP Basic</a>, <code>Jarvis</code> will populate the <a href="../request-fields/#userid"><code>Userid</code></a> and <a href="../request-fields/#password"><code>Password</code></a> fields with the credentials supplied in the request. In this example we'll use a somewhat nonsensical validation of checking if the <code>Password</code> is the reverse of the <code>Userid</code>
 <div class="highlight"><pre><span></span><code>     ∇ rc←Authenticate req
 [1]   ⍝ Perform simple silly HTTP Basic authentication example
 [2]   ⍝ check that:

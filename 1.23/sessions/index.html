@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../security/">
+        <link rel="prev" href="../security-guide/">
       
       
         <link rel="next" href="../sse/">
@@ -1165,7 +1165,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../security/" class="md-nav__link">
+      <a href="../security-guide/" class="md-nav__link">
         
   
   
@@ -1622,8 +1622,8 @@
 <h2 id="sessions-and-security">Sessions and security</h2>
 <p>A session id is a bearer token: whoever holds it can use the session. So:</p>
 <ul>
-<li>Serve a sessioned service over <a href="../security/#using-tls">TLS</a> so ids aren't sent in the clear.</li>
-<li>Treat sessions as a convenience for state, not as authentication on their own; see <a href="../security/#authentication">Authentication</a> for deciding who a client is. A common pattern is to authenticate once and record the result in <code>req.Session</code>.</li>
+<li>Serve a sessioned service over <a href="../security-guide/#using-tls">TLS</a> so ids aren't sent in the clear.</li>
+<li>Treat sessions as a convenience for state, not as authentication on their own; see <a href="../security-guide/#authentication">Authentication</a> for deciding who a client is. A common pattern is to authenticate once and record the result in <code>req.Session</code>.</li>
 </ul>
 
 
