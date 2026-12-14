@@ -1,9 +1,11 @@
-:Namespace test_WebSockets
+﻿:Namespace test_WebSockets
 ⍝ WebSocket tests for Jarvis
 ⍝ Usage:
 ⍝   From the shell (repository root):  dyalogscript Tests/WebSockets/run.apls
 ⍝   From an APL session with #.Jarvis loaded:  #.test_WebSockets.Run
-⍝ Run returns a vector of failure messages; empty means every test passed.
+⍝   To run a single test (name without the 'test_' prefix):  #.test_WebSockets.Test 'Receive'
+⍝   ... with Debug←1 in the test's Jarvis servers:  1 #.test_WebSockets.Test 'Receive'
+⍝ Run and Test return a vector of failure messages; empty means every test passed.
 ⍝ Each test starts its own Jarvis on its own port, and uses a raw Conga client (Jarvis's own LDRC) that it
 ⍝ upgrades to a WebSocket, so the WebSocket handshake and frames can be driven directly.
 ⍝ See Plans/websockets.md for the behaviour these tests cover.
@@ -16,23 +18,47 @@
     LF←⎕UCS 10
     BasePort←8290
     Verbose←1                ⍝ 1 = print each test's name and result as it runs
+    Debug←0                  ⍝ Debug setting given to every test server (Test's optional left argument sets it)
 
-    TJarvisSource←':Class TJarvis: #.Jarvis' ':Field Public Logged←⍬' '∇ {msg}←{level}Log msg' ':Access public override' 'Logged,←⊂,⍕msg' '∇' ':EndClass'
+    TJarvisSource←':Class TJarvis: #.Jarvis' ':Field Public Logged←⍬' ':Field Public LogDelay←0' '∇ {msg}←{level}Log msg' ':Access public override' 'Logged,←⊂,⍕msg' ':If LogDelay>0' ':AndIf ∨/''Closed''⍷⍕msg' '{}⎕DL LogDelay' ':EndIf' '∇' ':EndClass'
 
-    ∇ r←Run;tests;t;res
+    ∇ r←Run
       :Access public
     ⍝ run every test_* function, returning a vector of failure messages
+      r←RunTests{⍵/⍨'test_'∘≡¨5↑¨⍵}⎕NL ¯3
+    ∇
+
+    ∇ r←{debug}Test name;tests;bad;Debug
+      :Access public
+    ⍝ run the test(s) named in the right argument, without the 'test_' prefix - e.g. Test 'Receive'
+    ⍝ name may be a single name or a vector of names; returns a vector of failure messages
+    ⍝ optional left argument: 1 sets Debug←1 in each test's Jarvis server (default 0) - e.g. 1 Test 'Receive'
+      Debug←{6::0 ⋄ debug}⍬
+      tests←'test_'∘,¨⊆name
+      :If 0∊⍴bad←tests/⍨3≠⌊⎕NC tests
+          r←RunTests tests
+      :Else
+          r←'no such test: '∘,¨bad
+      :EndIf
+    ∇
+
+    ∇ r←RunTests tests;t;res
+    ⍝ run the given test functions, returning a vector of failure messages
       r←⍬
       :If 9≠#.⎕NC'Jarvis'
           →0⊣r←,⊂'#.Jarvis is not loaded'
       :EndIf
-      ⎕FIX TJarvisSource
-      tests←{⍵/⍨'test_'∘≡¨5↑¨⍵}⎕NL ¯3
+    ⍝ only (re)define TJarvis if it's missing or #.Jarvis has been reloaded: refixing it resets the shared LDRC,
+    ⍝ and re-initialising Conga then fails with ERR_ALREADY_INITIALIZED when Debug disables Jarvis's retry trap
+      :If 9≠⎕NC'TJarvis'
+      :OrIf ~(⊂#.Jarvis)∊∊⎕CLASS TJarvis
+          ⎕FIX TJarvisSource
+      :EndIf
       PortsUsed←0
       :For t :In tests
           App←MakeApp
           (Servers Clients)←⍬ ⍬
-          :Trap 0
+          :Trap (2|Debug)↓0
               res←⍎t
           :Else
               res←,⊂'errored: ',⊃⎕DMX.DM
@@ -91,6 +117,7 @@
       j.Port←BasePort+PortsUsed←PortsUsed+1
       j.CodeLocation←App
       j.EnableWebSockets←1
+      j.Debug←Debug
       j.DYALOG_JARVIS_THREAD←'debug'
       j.WaitTimeout←5000 ⍝ Stop allows the server this long to finish
       Servers,←j
@@ -285,6 +312,29 @@
       App.RecvResult←1
       j WsPut c'again'
       r,←(WaitFor'0≠⊃App.LastNs.conx j.WsSend ''x''' 3000)Expect'OnWsReceiveFn→non-zero should close the connection'
+    ∇
+
+    ∇ r←test_ClosedAfterRemoval;j;c;evt;logged
+    ⍝ the server thread gets the 'Closed' event for a WebSocket connection that a handler thread has already removed
+    ⍝ (OnWsReceiveFn returned non-zero). This used to be an INDEX ERROR in Server's Closed handler, which stopped
+    ⍝ the whole server. TJarvis delays the server thread when it logs the Closed event (Debug 8) so the handler wins.
+      r←⍬
+      j←NewServer''
+      j.Debug←8
+      j.OnWsReceiveFn←'Recv'
+      →0↓⍨0∊⍴r←(0=⊃j.Start)Expect'Start failed'
+      (c evt)←j WsOpen'/'
+      →0↓⍨0∊⍴r,←('WSUpgrade'≡evt)Expect'upgrade failed: ',evt
+      App.RecvResult←1 ⍝ the handler will remove the connection
+      j.LogDelay←1.5
+      j WsPut c'bye'
+      {}j.LDRC.Close c   ⍝ the server sees WSReceive, then Closed
+      {}⎕DL 3
+      j.LogDelay←0
+      r,←(WaitFor'(⊂''bye'')∊App.Received' 3000)Expect'OnWsReceiveFn should have run'
+      r,←(j.Running)Expect'server stopped after a Closed event for an already-removed connection'
+      logged←∊' ',¨j.Logged
+      r,←(~'Server error'Contains logged)Expect'server error logged: ',logged
     ∇
 
     ∇ r←test_Authentication;j;c;evt;text
