@@ -18,7 +18,7 @@
     BasePort←8190
     Verbose←1                ⍝ 1 = print each test's name and result as it runs
 
-    TJarvisSource←':Class TJarvis: #.Jarvis' ':Field Public Logged←⍬' '∇ {msg}←{level}Log msg' ':Access public override' 'Logged,←⊂,⍕msg' '∇' ':EndClass'
+    TJarvisSource←':Class TJarvis: #.Jarvis' ':Field Public Logged←⍬' ':Field Public LogDelay←0' '∇ {msg}←{level}Log msg' ':Access public override' 'Logged,←⊂,⍕msg' ':If LogDelay>0' ':AndIf ∨/''Closed''⍷⍕msg' '{}⎕DL LogDelay' ':EndIf' '∇' ':EndClass'
 
     ∇ r←Run;tests;t;res
       :Access public
@@ -64,6 +64,7 @@
       app.avar←42
       app.⎕FX'r←Authenticate req' 'r←~''secret''≡req.GetHeader''x-token'''
       app.⎕FX'r←CheckRequest req' 'r←''block''≡req.GetHeader''x-validate'''   ⍝ ValidateRequestFn: non-zero rejects
+      app.⎕FX'r←SlowCheck req' '⎕DL 1' 'r←0'                                  ⍝ ValidateRequestFn: slow, so the client can disconnect while the request thread is working
       app.⎕FX'r←AddLowerHeader req' '''x-app-header''req.SetHeader''1''' 'r←0'  ⍝ ValidateRequestFn: adds a lower-case header
       app.PostCalled←0
       app.⎕FX'AfterRequest req' 'PostCalled+←1'                                ⍝ PostProcessFn
@@ -249,6 +250,48 @@
           r,←(res≡0 'Server stopped')Expect'Stop returned ',⍕res
           r,←(5000>⎕AI[3]-t)Expect'Stop took ',(⍕⎕AI[3]-t),'ms'
       :EndFor
+    ∇
+
+    ∇ r←test_ClosedAfterRemoval;j;conx;res;logged
+    ⍝ the server thread gets the 'Closed' event for a connection that another thread has already removed
+    ⍝ (here SendSSE fails on the closed connection and removes it). This used to be an INDEX ERROR in
+    ⍝ Server's Closed handler, which stopped the whole server.
+    ⍝ TJarvis delays the server thread (when it logs the Closed event, Debug 8) to make the order deterministic.
+      r←⍬
+      j←NewServer'events'
+      j.Debug←8
+      →0↓⍨0∊⍴r←(0=⊃j.Start)Expect'Start failed'
+      {}j Open'/events'
+      →0↓⍨0∊⍴r←(1=≢j.SSEConnections'events')Expect'no SSE connection was opened'
+      conx←⊃j.SSEConnections'events'
+      j.LogDelay←1.5
+      {}j.LDRC.Close Last
+      {}⎕DL 0.5 ⍝ the server thread is now sitting on the Closed event
+      res←conx j.SendSSE'too late' ⍝ fails on the dead connection, and removes it
+      r,←(0≠⊃res)Expect'SendSSE to a closed connection should fail'
+      r,←(0=≢j.SSEConnections'events')Expect'connection should have been removed by SendSSE'
+      j.LogDelay←0
+      {}⎕DL 2
+      r,←(j.Running)Expect'server stopped after a Closed event for an already-removed connection'
+      logged←∊' ',¨j.Logged
+      r,←(~'Server error'Contains logged)Expect'server error logged: ',logged
+    ∇
+
+    ∇ r←test_DisconnectBeforeStream;j;c;logged
+    ⍝ the client disconnects while the request thread is still working, so the connection is removed from the
+    ⍝ server's index before the thread marks it as an SSE stream (this used to be an INDEX ERROR in that thread)
+      r←⍬
+      j←NewServer'events'
+      j.ValidateRequestFn←'SlowCheck'
+      →0↓⍨0∊⍴r←(0=⊃j.Start)Expect'Start failed'
+      c←j Connect'/events'
+      {}⎕DL 0.3
+      {}j.LDRC.Close c
+      {}⎕DL 1.5 ⍝ let the request thread finish
+      r,←(j.Running)Expect'server is no longer running'
+      logged←∊' ',¨j.Logged
+      r,←(~'INDEX ERROR'Contains logged)Expect'INDEX ERROR logged: ',logged
+      r,←(0=≢j.SSEConnections'events')Expect'a stream was registered for a connection that had gone'
     ∇
 
     ∇ r←test_Handshake;j;status;headers;body;closed;head

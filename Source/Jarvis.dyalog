@@ -6,7 +6,7 @@
 
     ∇ r←Version
       :Access public shared
-      r←'Jarvis' '1.23.2' '2026-12-09'
+      r←'Jarvis' '1.23.3' '2026-12-14'
     ∇
 
     ∇ Documentation
@@ -887,8 +887,8 @@
                       :If (DebugLevel 8)∧evt≡'HTTPHeader'
                           Log'Server: HTTPHeader Method/URL: ',∊⍕2↑4⊃wres
                       :EndIf
-                      :If 0≠_connections.⎕NC conx
-                          ref←_connections⍎conx
+                      ref←{0::0 ⋄ _connections⍎⍵}conx ⍝ 0 if connection was removed by another thread
+                      :If 0≢ref
                           wres ⎕TPUT conn
                           _taskThreads←⎕TNUMS∩_taskThreads,ref{⍺ HandleRequest ⍵}&(obj conn)
                           UpdateConnectionTime conx
@@ -906,16 +906,17 @@
                           :Else
                               RemoveConnection conx
                           :EndIf
+                      :ElseIf 0≡ref←{0::0 ⋄ _connections⍎⍵}conx ⍝ get its reference; 0 if removed by another thread
+                          Log'Server: Object "_connections.',conx,'" was not found on ',evt
                       :Else
-                          ref←_connections⍎conx   ⍝ get its reference
                           wres ⎕TPUT conn
                           _taskThreads←⎕TNUMS∩_taskThreads,ref{⍺ HandleWsRequest ⍵}&(obj conn)
                           UpdateConnectionTime conx
                       :EndIf
      
                   :Case 'Closed'
-                      :If _connections.index[3;_connections.index[1;]⍳⊂conx] ⍝ WebSocket?
-                          ref←_connections⍎conx   ⍝ get its reference
+                      :If 0≠ConxInfo 3 conx ⍝ WebSocket?
+                      :AndIf 0≢ref←{0::0 ⋄ _connections⍎⍵}conx ⍝ get its reference; 0 if removed by another thread
                           wres ⎕TPUT conn
                           _taskThreads←⎕TNUMS∩_taskThreads,ref{⍺ HandleWsRequest ⍵}&(obj conn)
                       :Else
@@ -1001,9 +1002,21 @@
       CleanupTokens conx
     ∇
 
-    ∇ UpdateConnectionTime conx
+    ∇ r←ConxInfo(row conx);idx;i
+    ⍝ thread-safe lookup of a row of _connections.index for connection conx; 0 if the connection no longer exists
+      idx←_connections.index ⍝ snapshot so concurrent removal can't cause an INDEX ERROR
+      i←idx[1;]⍳⊂conx
+      r←0
+      :If i≤2⊃⍴idx
+          r←idx[row;i]
+      :EndIf
+    ∇
+
+    ∇ UpdateConnectionTime conx;i
       :Hold '_connections'
-          _connections.index[2;_connections.index[1;]⍳⊂conx]←⎕AI[3]
+          :If (2⊃⍴_connections.index)≥i←_connections.index[1;]⍳⊂conx ⍝ connection may have been removed by another thread
+              _connections.index[2;i]←⎕AI[3]
+          :EndIf
       :EndHold
     ∇
 
@@ -1192,7 +1205,7 @@
       :EndIf
     ∇
 
-    ∇ ns HandleWsRequest(obj conn);rc;evt;data;cert;hdrs;req;reqID;payload;valence;nc;fn;resp;ref
+    ∇ ns HandleWsRequest(obj conn);rc;evt;data;cert;hdrs;req;reqID;payload;valence;nc;fn;resp;ref;wsi
     ⍝ Handle WebSocket requests
       :Hold obj
           (rc obj evt data)←⊃⎕TGET conn ⍝ from Conga.Wait
@@ -1206,7 +1219,11 @@
                   ns.IsWebSocket←1
                   ns.IsAuthenticated←0
                   ns.AcceptHeaders←''  ⍝ additional headers, if any, to send back with 'WSAccept'
-                  _connections.index[3;_connections.index[1;]⍳⊂ns.conx]←1 ⍝ mark this connection as a WebSocket
+                  :Hold '_connections'
+                      :If (2⊃⍴_connections.index)≥wsi←_connections.index[1;]⍳⊂ns.conx ⍝ may have been removed by another thread
+                          _connections.index[3;wsi]←1 ⍝ mark this connection as a WebSocket
+                      :EndIf
+                  :EndHold
                   :If Secure
                       (rc cert)←2↑LDRC.GetProp obj'PeerCert'
                       :If rc=0
@@ -1387,8 +1404,10 @@
       hdr,←(fmtHeaders req.Response.Headers),crlf
       :If 0=r←⊃LDRC.Send obj hdr
           :Hold '_connections'
-              _connections.index[4;_connections.index[1;]⍳⊂req.Connection]←_SSEEndpoints⍳⊂endpoint ⍝ mark this connection as a SSE stream
-              (_connections⍎req.Connection).IsSSE←1
+              :If 0≠_connections.⎕NC req.Connection ⍝ may have been removed by another thread
+                  _connections.index[4;_connections.index[1;]⍳⊂req.Connection]←_SSEEndpoints⍳⊂endpoint ⍝ mark this connection as a SSE stream
+                  (_connections⍎req.Connection).IsSSE←1
+              :EndIf
           :EndHold
           r←req.Connection SendSSE': connected',2⍴⎕UCS 10
       :EndIf
@@ -1408,7 +1427,7 @@
               :Case 9.2 ⍝ Request instance
                   conx←conx.Connection
               :EndSelect
-              :If 0≠(_connections.index[1;]⍳⊂conx)⊃_connections.index[4;],0
+              :If 0≠ConxInfo 4 conx
                   :If 0≠r,←⊃res←LDRC.Send(obj←ServerName,'.',conx)bytes
                       RemoveConnection conx
                       Log'SendSSE: error sending SSE event: ',∊⍕obj res
