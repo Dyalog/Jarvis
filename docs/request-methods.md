@@ -42,7 +42,7 @@
 |--|--|
 |Description|`GetCookie` returns the value of a named request cookie (or `''` if there is none).|
 |Syntax|`value←req.GetCookie name`|
-|Notes|The request's cookies are also available as the [`Cookies`](#cookies) matrix.|
+|Notes|The request's cookies are also available as the [`Cookies`](./request-fields.md#cookies) matrix.|
 
 ### `SetCookie`
 
@@ -74,7 +74,7 @@
 ### `MakeURI`
 
 |--|--|
-|Description|`MakeURI` builds an absolute URI for a RESTful resource, using [`Hostname`](./settings-operational.md#hostname) and, by default, the request's own [`Endpoint`](#endpoint).|
+|Description|`MakeURI` builds an absolute URI for a RESTful resource, using [`Hostname`](./settings-operational.md#hostname) and, by default, the request's own [`Endpoint`](./request-fields.md#endpoint).|
 |Syntax|`r←{endpoint} req.MakeURI resource`|
 |`resource`|One or more resource path segments (joined with `/`).|
 |`endpoint`|(optional) a base endpoint to use instead of the request's `Endpoint`.|

@@ -51,7 +51,7 @@
 |Description|`HTTPAuthentication` indicates the HTTP authentication scheme that will be used to authenticate requests. Currently only HTTP Basic authentication is supported. Valid settings are:<ul><li>`'basic'` to enable HTTP Basic authentication</li><li>`''` to disable HTTP Basic authentication.|
 |Default|`'basic'`|
 |Examples|`j.HTTPAuthentication←'' ⍝ disable HTTP basic authentication`|
-|Notes|See [HTTP Basic Authentication](./security.md) |
+|Notes|See [HTTP Basic Authentication](./security-guide.md) |
 
 ### `IncludeFns`
 |--|--|

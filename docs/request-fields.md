@@ -32,7 +32,7 @@ Most `Request` fields should be considered read-only and are intended to convey 
 |--|--|
 |Description|`Headers` is a 2-column matrix of the request's `[;1]` header names, `[;2]` header values.|
 |Default|`0 2⍴'' ''`|
-|Notes|The [`GetHeader`](#getheader) method can be used to retrieve header values by name.|
+|Notes|The [`GetHeader`](./request-methods.md#getheader) method can be used to retrieve header values by name.|
 
 ### `Method`
 
@@ -75,14 +75,14 @@ Most `Request` fields should be considered read-only and are intended to convey 
 |--|--|
 |Description|`Password` is the password supplied in the request's `Authorization` header when HTTP Basic authentication is used.|
 |Default|`''`|
-|Notes|Set only for a `Basic` `Authorization` header. See [`UserID`](#userid) and [Security](./security.md).|
+|Notes|Set only for a `Basic` `Authorization` header. See [`UserID`](#userid) and [Security](./security-guide.md).|
 
 ### `Cookies`
 
 |--|--|
 |Description|`Cookies` is a 2-column matrix of the names and values of the cookies sent with the request.|
 |Default|`0 2⍴⊂''` (no cookies)|
-|Notes|Use the [`GetCookie`](#getcookie) method to read a cookie by name, and [`SetCookie`](#setcookie) to set one on the response.|
+|Notes|Use the [`GetCookie`](./request-methods.md#getcookie) method to read a cookie by name, and [`SetCookie`](./request-methods.md#setcookie) to set one on the response.|
 
 ### `PeerCert`
 

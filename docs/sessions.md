@@ -59,5 +59,5 @@ While sessions are enabled, **Jarvis** runs a monitor in a separate thread that 
 
 A session id is a bearer token: whoever holds it can use the session. So:
 
-- Serve a sessioned service over [TLS](./security.md#using-tls) so ids aren't sent in the clear.
-- Treat sessions as a convenience for state, not as authentication on their own; see [Authentication](./security.md#authentication) for deciding who a client is. A common pattern is to authenticate once and record the result in `req.Session`.
+- Serve a sessioned service over [TLS](./security-guide.md#using-tls) so ids aren't sent in the clear.
+- Treat sessions as a convenience for state, not as authentication on their own; see [Authentication](./security-guide.md#authentication) for deciding who a client is. A common pattern is to authenticate once and record the result in `req.Session`.
