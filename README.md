@@ -11,7 +11,7 @@ The name is a pseudo-acronym for **J**SON **a**nd **R**EST Ser**vice**.
   - In the **[REST paradigm](https://dyalog.github.io/Jarvis/latest/rest/)**, you write one function per HTTP method (`Get`, `Post` and so on) and decide how to handle each resource.
 - **A built-in HTML interface** lets you try your endpoints from a browser, with no client code.
 - **[Hooks](https://dyalog.github.io/Jarvis/latest/settings-hooks/)** for validation, authentication, session start-up and post-processing.
-- **[Sessions](https://dyalog.github.io/Jarvis/latest/sessions/)**, **[HTTPS and client certificates](https://dyalog.github.io/Jarvis/latest/security/)**, **[CORS](https://dyalog.github.io/Jarvis/latest/settings-cors/)** and gzip/deflate compression.
+- **[Sessions](https://dyalog.github.io/Jarvis/latest/sessions/)**, **[HTTPS and client certificates](https://dyalog.github.io/Jarvis/latest/security-guide/)**, **[CORS](https://dyalog.github.io/Jarvis/latest/settings-cors/)** and gzip/deflate compression.
 - **[Server-Sent Events](docs/sse.md)** and **[WebSockets](docs/websockets.md)** for pushing data to clients.
 - **[Docker](https://hub.docker.com/r/dyalog/jarvis)** support through the public `dyalog/jarvis` container.
 

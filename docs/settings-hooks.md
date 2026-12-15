@@ -18,7 +18,7 @@
 |Description|`AuthenticateFn` is the name of monadic, result-returning function to be called when you need to authenticate a request. The right argument to the function is the [`Request`](./request.md) instance. The function result should either be:<ul><li>`0` - meaning that authentication was successful or that no authentication was necessary for this request</li><li>`1` = meaning that authentication failed in which case `Jarvis` will fail the request with an HTTP status code of 401 (Unauthorized).</li></ul>|
 |Default|`''`|
 |Examples|`j.AuthenticateFn←'Authenticate'`|
-|Notes|See [Authentication](./security.md#authentication) for more information about how to authenticate an HTTP request.|
+|Notes|See [Authentication](./security-guide.md#authentication) for more information about how to authenticate an HTTP request.|
 
 ### `PostProcessFn`
 |--|--|
@@ -40,4 +40,4 @@
 |Description|`ValidateRequestFn` is the name of a monadic, result-returning function that will be called for every request that `Jarvis` receives. `ValidateRequestFn` gives you the opportunity to perform additional validation on a request. The right argument is the [`Request`](./request.md) instance. The function result should either be:<ul><li>`0` - meaning that validation was successful or that no validation was necessary for this request</li><li>`1` = meaning that validation failed in which case `Jarvis` will fail the request with an HTTP status code of 400 (Bad Request).</li></ul>|
 |Default|`''`|
 |Examples|`j.ValidateRequestFn←'Validate'`|
-|Notes|See [Validation](./security.md#validation) for more information.|
+|Notes|See [Validation](./security-guide.md#validation) for more information.|

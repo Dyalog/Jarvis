@@ -93,7 +93,7 @@ nav:
           - "Response Namespace": "response.md"
   - Advanced Topics:
       - "Jarvis and Conga": "conga.md" # complete
-      - "Security": "security.md"
+      - "Security": "security-guide.md"
       - "Using Sessions": "sessions.md"
       - "Server-Sent Events": "sse.md"
       - "Using WebSockets": "websockets.md"
